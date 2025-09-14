@@ -1,0 +1,31 @@
+camera:
+  source: usb #or gstreamer/video_file
+  index: 0
+  width: 1280
+  
+  height: 720
+  fps: 30
+
+  video_file: data/sim/my_test_clip.mp4
+
+roi:
+  x: 200
+  y: 120
+  w: 880
+  h: 520
+
+detection:
+  cascade_path: "data/cascades/haarcascade_frontalface_default.xml"
+  scale_factor: 1.1
+  min_neighbors: 5
+  min_face_height: 80
+
+recognition:
+  match_threshold: 0.45
+
+logging:
+  detections_csv: "data/detections_day1.csv"
+
+ui:
+  window_name: "Face Gate - Live"
+  show_fps: true
