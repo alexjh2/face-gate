@@ -1,3 +1,11 @@
+# macOS system files
 .DS_Store
 data/.DS_Store
 src/.DS_Store
+
+# Face images
+*.jpg
+data/faces/
+
+# Video files
+*.mp4
