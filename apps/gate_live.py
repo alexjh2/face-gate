@@ -3,6 +3,7 @@ import pickle
 import yaml
 import os
 from datetime import datetime
+import face_recognition
 
 # Load configuration
 with open('configs/gate.yaml', 'r') as f:
@@ -13,7 +14,8 @@ cam = cv2.VideoCapture(cam_cfg["video_file"])
 
 # Load face encodings
 with open('train.pkl', 'rb') as f:
-    encodings = pickle.load(f)
+    known_encodings = pickle.load(f)
+    known_names = pickle.load(f)
 
 face_cascade = cv2.CascadeClassifier(cfg["detection"]["cascade_path"])
 
@@ -44,13 +46,25 @@ while True:
 
     for (x, y, w, h) in faces:
         # Draw rectangle around each detected face
+        face_roi = frame[y:y+h, x:x+w]
+        rgb_face = cv2.cvtColor(face_roi, cv2.COLOR_BGR2RGB)
+        encodings = face_recognition.face_encodings(rgb_face)
+
+        name = "Unknown"
+        if encodings:
+            matches = face_recognition.compare_faces(known_encodings, encodings[0], tolerance=cfg["recognition"]["match_threshold"])
+            if True in matches:
+                match_idx = matches.index(True)
+                name = known_names[match_idx]
+        
+        # Draw rectangle and name
         cv2.rectangle(frame, (x, y), (x + w, y + h), (255, 0, 0), 2)
+        cv2.putText(frame, name, (x, y - 10), font, 0.9, (255, 255, 255), 2)
 
-        # Optional: Add recognition logic here if needed using encodings
 
-        # Logging example (timestamp only)
+        # Log detections
         timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-        log_writer.write(f"{timestamp},detected_face,{x},{y},{w},{h}\n")
+        log_writer.write(f"{timestamp},{name},{x},{y},{w},{h}\n")
 
     if show_fps:
         fps = int(cam.get(cv2.CAP_PROP_FPS))
