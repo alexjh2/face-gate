@@ -28,12 +28,13 @@ log_writer = log_file
 show_fps = cfg["ui"]["show_fps"]
 font = cv2.FONT_HERSHEY_SIMPLEX
 
-# For voting and summary
-track_counter = 0
-track_name_votes = {}         # track_id -> {name: vote_count}
-track_recognition_summary = {}  # track_id -> confirmed name
-next_track_id = 0
+# Sticky recognition setup
+recognized_names = set()
+total_detections = 0
+track_recognition_history = {}
 
+# Frame loop
+frame_id = 0
 while True:
     ret, frame = cam.read()
     if not ret:
@@ -41,7 +42,6 @@ while True:
 
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
-    # Detect faces
     faces = face_cascade.detectMultiScale(
         gray,
         scaleFactor=cfg["detection"]["scale_factor"],
@@ -50,48 +50,45 @@ while True:
     )
 
     for (x, y, w, h) in faces:
-        face_roi = frame[y:y + h, x:x + w]
-        rgb_face = cv2.cvtColor(face_roi, cv2.COLOR_BGR2RGB)
-        encodings = face_recognition.face_encodings(rgb_face)
+        track_id = f"{x}_{y}_{w}_{h}"
 
-        name = "Unknown"
-        if encodings:
-            matches = face_recognition.compare_faces(
-                known_encodings,
-                encodings[0],
-                tolerance=cfg.get("recognition", {}).get("match_threshold", 0.45)
-            )
-            if True in matches:
-                match_idx = matches.index(True)
-                name = known_names[match_idx]
+        # Sticky recognition: reuse prior name if already seen
+        if track_id in track_recognition_history:
+            name = track_recognition_history[track_id]
+        else:
+            # Fresh recognition
+            face_roi = frame[y:y+h, x:x+w]
+            rgb_face = cv2.cvtColor(face_roi, cv2.COLOR_BGR2RGB)
+            encodings = face_recognition.face_encodings(rgb_face)
 
-        # Assign a new track ID to each face per frame (no actual tracking yet)
-        track_id = next_track_id
-        next_track_id += 1
+            name = "Unknown"
+            if encodings:
+                matches = face_recognition.compare_faces(
+                    known_encodings,
+                    encodings[0],
+                    tolerance=cfg["recognition"]["match_threshold"]
+                )
+                if True in matches:
+                    match_idx = matches.index(True)
+                    name = known_names[match_idx]
 
-        # Voting logic
-        if track_id not in track_name_votes:
-            track_name_votes[track_id] = {}
+            track_recognition_history[track_id] = name
 
+        # Count recognized name only once
         if name != "Unknown":
-            track_name_votes[track_id][name] = track_name_votes[track_id].get(name, 0) + 1
+            recognized_names.add(name)
 
-            if (track_id not in track_recognition_summary and
-                track_name_votes[track_id][name] >= 2):
-                track_recognition_summary[track_id] = name
-                timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-                log_writer.write(f"{timestamp},{name},{x},{y},{w},{h}\n")
+        # Count total detections (only once per track_id)
+        if frame_id == 0 or track_id not in track_recognition_history:
+            total_detections += 1
 
-        elif track_id not in track_recognition_summary:
-            # We still register unknowns once
-            track_recognition_summary[track_id] = "Unknown"
-            timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-            log_writer.write(f"{timestamp},Unknown,{x},{y},{w},{h}\n")
-
-        # Display box and label
-        display_name = track_recognition_summary.get(track_id, "Unknown")
+        # Draw box and name
         cv2.rectangle(frame, (x, y), (x + w, y + h), (255, 0, 0), 2)
-        cv2.putText(frame, display_name, (x, y - 10), font, 0.9, (255, 255, 255), 2)
+        cv2.putText(frame, name, (x, y - 10), font, 0.9, (255, 255, 255), 2)
+
+        # Log detections
+        timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        log_writer.write(f"{timestamp},{name},{x},{y},{w},{h}\n")
 
     if show_fps:
         fps = int(cam.get(cv2.CAP_PROP_FPS))
@@ -102,19 +99,15 @@ while True:
     if cv2.waitKey(1) & 0xFF == ord('q'):
         break
 
+    frame_id += 1
+
 cam.release()
 cv2.destroyAllWindows()
 log_file.close()
 
-# --- Print summary at the end ---
-recognized_names = {
-    name for name in track_recognition_summary.values()
-    if name != "Unknown"
-}
-total_detected = len(track_recognition_summary)
-total_recognized = len(recognized_names)
-
-print("\n--- SUMMARY ---")
-print("Recognized people:", ", ".join(recognized_names) if recognized_names else "None")
-print(f"Recognition rate: {total_recognized}/{total_detected} "
-      f"({round(100 * total_recognized / total_detected, 1)}%)")
+# Summary
+print("\n--- Summary ---")
+print("Recognized people:")
+for name in recognized_names:
+    print("-", name)
+print(f"\n{len(recognized_names)} out of {total_detections} detected faces were recognized.")
