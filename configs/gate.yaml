@@ -1,31 +1,29 @@
-camera:
-  source: usb #or gstreamer/video_file
+camera: 
+  source: usb #usb/gstreamer/video_file
   index: 0
-  width: 1280
-  
-  height: 720
+  width: 640
+  height: 360
   fps: 30
+  video_file: "data/escalatortrimmed.mp4"
 
-  video_file: data/sim/my_test_clip.mp4
-
-roi:
+roi: 
   x: 200
   y: 120
   w: 880
   h: 520
 
-detection:
+detection: 
   cascade_path: "data/cascades/haarcascade_frontalface_default.xml"
-  scale_factor: 1.1
-  min_neighbors: 5
-  min_face_height: 80
+  scale_factor: 1.1 #how much the image size is reduced at each image scale when detecting faces using Haar cascades
+  min_neighbors: 9 #how many nearby detections are needed for a region to be considered a valid face. control false positives
+  min_face_height: 80 #minimum vertical pixel height of a face to be considered a valid face
 
-recognition:
-  match_threshold: 0.45
+recognition: 
+  match_threshold: 0.5
 
-logging:
-  detections_csv: "data/detections_day1.csv"
+logging: 
+  detections_csv: "data/detections_live.csv"
 
-ui:
+ui: 
   window_name: "Face Gate - Live"
   show_fps: true
