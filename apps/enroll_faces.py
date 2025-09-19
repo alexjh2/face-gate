@@ -48,7 +48,7 @@ for name, enc_list in face_db.items():
         flat_encodings.append(enc)
 
 with open(OUTPUT_FILE, "wb") as f:
-    pickle.dump(flat_names, f)
     pickle.dump(flat_encodings, f)
+    pickle.dump(flat_names, f)
 
 print(f"\nSaved {len(flat_names)} total encodings for {len(face_db)} people to {OUTPUT_FILE}")
