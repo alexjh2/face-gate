@@ -37,7 +37,7 @@ with open("train.pkl", "rb") as f:
 
 # Load Haar Cascade for face detection
 #face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
-face_cascade = cv2.CascadeClassifier('/home/alex/Desktop/pyPro/cascade/face.xml')
+face_cascade = cv2.CascadeClassifier('/home/alex/Desktop/face-gate/cascade/face.xml')
 
 # Logging setup
 log_path = cfg["logging"]["detections_csv"].replace("day1", "live")
