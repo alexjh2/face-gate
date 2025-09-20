@@ -71,6 +71,6 @@ The project is organized into the following key files and folders:
    * <img width="720" height="886" alt="screenshot4" src="https://github.com/user-attachments/assets/e35979c5-48ce-4263-9d09-a977e068b93d" />
    * Video Source: https://www.pexels.com/video/people-walking-to-escalators-9206569/
    * Names are fake, assigned by me for testing purposes
-   * Guy on far right was not one of the people in train.pkl, therefore he would be "Unknown"
+   * Guy on far right is not one of the people in train.pkl, therefore he is labeled with "Unknown"
 * **Terminal Output:**
    * <img width="214" height="216" alt="output" src="https://github.com/user-attachments/assets/7f5113ba-0f06-4ebe-be2e-6bc71405d19d" />
