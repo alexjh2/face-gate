@@ -61,14 +61,16 @@ The project is organized into the following key files and folders:
 
 ### Example Output 1
 * **Cam Detect Screen:**
-   <img width="502" height="476" alt="camdetect2" src="https://github.com/user-attachments/assets/4cb8c92a-8678-4cfe-8204-fd16ba2bc99b" />
+   * <img width="502" height="476" alt="camdetect2" src="https://github.com/user-attachments/assets/4cb8c92a-8678-4cfe-8204-fd16ba2bc99b" />
 
 * **Terminal Output:**
-   <img width="222" height="137" alt="terminaloutput" src="https://github.com/user-attachments/assets/986e2f39-f8d7-4d10-a17a-6ac4ddb80be9" />
+   * <img width="222" height="137" alt="terminaloutput" src="https://github.com/user-attachments/assets/986e2f39-f8d7-4d10-a17a-6ac4ddb80be9" />
 
 ### Example Output 2
 * **Video Detect Screen:**
-   <img width="720" height="886" alt="screenshot4" src="https://github.com/user-attachments/assets/e35979c5-48ce-4263-9d09-a977e068b93d" />
-   Guy on far right was not one of the people in train.pkl, therefore he would be "Unknown"
+   * <img width="720" height="886" alt="screenshot4" src="https://github.com/user-attachments/assets/e35979c5-48ce-4263-9d09-a977e068b93d" />
+   * Video Source: https://www.pexels.com/video/people-walking-to-escalators-9206569/
+   * Names are fake, assigned by me for testing purposes
+   * Guy on far right was not one of the people in train.pkl, therefore he would be "Unknown"
 * **Terminal Output:**
-   <img width="214" height="216" alt="output" src="https://github.com/user-attachments/assets/7f5113ba-0f06-4ebe-be2e-6bc71405d19d" />
+   * <img width="214" height="216" alt="output" src="https://github.com/user-attachments/assets/7f5113ba-0f06-4ebe-be2e-6bc71405d19d" />
