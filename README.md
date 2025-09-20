@@ -61,7 +61,7 @@ The project is organized into the following key files and folders:
 
 ### Example Output
 * **Cam Detect Screen:**
-* <img width="502" height="476" alt="camdetectscreenshot" src="https://github.com/user-attachments/assets/42eba156-379d-47f3-a6c1-4e9f6c4399c3" />
+   <img width="502" height="476" alt="camdetectscreenshot" src="https://github.com/user-attachments/assets/42eba156-379d-47f3-a6c1-4e9f6c4399c3" />
 
 * **Terminal Output:**
-<img width="222" height="137" alt="terminaloutput" src="https://github.com/user-attachments/assets/986e2f39-f8d7-4d10-a17a-6ac4ddb80be9" />
+   <img width="222" height="137" alt="terminaloutput" src="https://github.com/user-attachments/assets/986e2f39-f8d7-4d10-a17a-6ac4ddb80be9" />
